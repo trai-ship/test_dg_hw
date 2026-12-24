@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Motorrad Cambodia</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Khmer OS Muol Light;
+            
+        }
+
+        body {
+            background-color: #0f1015;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #16181e;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #282c37;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0088ff;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #ffffff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            font-size: 0.10rem;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: #b0b8c4;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #0088ff;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(15, 16, 21, 0.65), rgba(15, 16, 21, 0.85)), 
+                        url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=1200') no-repeat center center/cover;
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        .hero h2 {
+            font-size: 1.5rem;
+            color: #0088ff;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #cfd8dc;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #0088ff;
+            color: #ffffff;
+            padding: 12px 32px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 136, 255, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #0066cc;
+            transform: translateY(-2px);
+        }
+
+        /* Container & Section Title */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background-color: #0088ff;
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #b0b8c4;
+        }
+
+        /* Bike Grid */
+        .bike-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .bike-card {
+            background-color: #16181e;
+            border: 1px solid #282c37;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bike-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border-color: #0088ff;
+        }
+
+        .bike-card-inner {
+            position: relative;
+        }
+        /* បន្ថែមគលងចន្លោះ ឬកែសម្រួល Grid ឱ្យកាន់តែរលូន */
+        .bike-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        }
+        .bike-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #0088ff;
+            color: #ffffff;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .bike-info {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .bike-info h3 {
+            font-size: 1.35rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .bike-info p {
+            color: #90a4ae;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-bottom: 18px;
+            font-size: 0.88rem;
+            color: #b0b8c4;
+            border-top: 1px solid #282c37;
+            border-bottom: 1px solid #282c37;
+            padding: 10px 0;
+        }
+
+        .specs-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .bike-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .bike-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0088ff;
+        }
+
+        .card-btn {
+            background-color: transparent;
+            color: #0088ff;
+            border: 1px solid #0088ff;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .card-btn:hover {
+            background-color: #0088ff;
+            color: #ffffff;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background-color: #16181e;
+            border: 1px solid #282c37;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-box p {
+            font-size: 1.1rem;
+            color: #b0b8c4;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0b0e;
+            color: #78909c;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            border-top: 1px solid #16181e;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">BMW <span>អ្នកលក់លំដាប់ពិភពលោក</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">ទំព័រដើម</a></li>
+                <li><a href="#about">អំពីយើង</a></li>
+                <li><a href="#models">ម៉ូឌែលម៉ូតូ</a></li>
+                <li><a href="#contact">ទំនាក់ទំនង</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <h1>សួស្ដី!ការមកកាន់ហាងម៉ូតូសុភី_វិសាល</h1>
+        <h1>BMW S1000RR</h1>
+        <h2>MAKE LIFE A RIDE</h2>
+        <p>ស្វែងរកបទពិសោធន៍នៃការបើកបរដ៏អស្ចារ្យជាមួយម៉ូតូ BMW ដែលមានកម្លាំងខ្លាំង និងបច្ចេកវិទ្យាទាន់សម័យ។</p>
+        <a href="#models" class="btn">ស្វែងរកម៉ូឌែលទាំងអស់</a>
+    </section>
+
+    <!-- About Section -->
+    <section class="container" id="about">
+        <h2 class="section-title">អំពី BMW MOTORRAD</h2>
+        <p class="about-text">
+            BMW Motorrad ត្រូវបានគេស្គាល់យ៉ាងច្បាស់តាមរយៈម៉ាស៊ីនដែលមានកម្លាំងខ្លាំង បច្ចេកវិទ្យាទំនើបចុងក្រោយ និងការរចនាម៉ូតូដែលមានភាពទាក់ទាញខ្លាំងនៅលើទីផ្សារពិភពលោក។
+        </p>
+    </section>
+
+    <!-- Models Section -->
+    <section class="container" id="models">
+        <h2 class="section-title">ម៉ូឌែលម៉ូតូ BMW ពេញនិយម</h2>
+        
+        <div class="bike-grid">
+            <!-- Card 1: Sport -->
+            <div class="bike-card">
+                <div class="bike-card-inner">
+                    <span class="badge">Sport</span>
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=600" alt="BMW S1000RR">
+                </div>
+                <div class="bike-info">
+                    <h3>BMW S 1000 RR</h3>
+                    <p>ម៉ូតូ Superbike កម្លាំងខ្លាំង ឌីហ្សាញឡើងសម្រាប់ល្បឿន និងភាពជាក់លាក់លើផ្លូវប្រកួត។</p>
+                    <ul class="specs-list">
+                        <li><span>កម្លាំងម៉ាស៊ីន:</span> <span>999 cc (205 hp)</span></li>
+                        <li><span>ទម្ងន់:</span> <span>197 kg</span></li>
+                    </ul>
+                    <div class="bike-bottom">
+                        <div class="bike-price">$24,999</div>
+                        <button class="card-btn">មើលលម្អិត</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Adventure -->
+            <div class="bike-card">
+                <div class="bike-card-inner">
+                    <span class="badge">Adventure</span>
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=600" alt="BMW R1250GS">
+                </div>
+                <div class="bike-info">
+                    <h3>BMW R 1250 GS</h3>
+                    <p>ស្ដេចម៉ូតូធ្វើដំណើរកម្សាន្តផ្លូវឆ្ងាយ និងគ្រប់ស្ថានភាពផ្លូវ (Off-Road)។</p>
+                    <ul class="specs-list">
+                        <li><span>កម្លាំងម៉ាស៊ីន:</span> <span>1254 cc (136 hp)</span></li>
+                        <li><span>ទម្ងន់:</span> <span>268 kg</span></li>
+                    </ul>
+                    <div class="bike-bottom">
+                        <div class="bike-price">$21,500</div>
+                        <button class="card-btn">មើលលម្អិត</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Roadster -->
+            <div class="bike-card">
+                <div class="bike-card-inner">
+                    <span class="badge">Roadster</span>
+                    <img src="https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?q=80&w=600" alt="BMW M1000R">
+                </div>
+                <div class="bike-info">
+                    <h3>BMW M 1000 R</h3>
+                    <p>ម៉ូតូ Naked Hyper-Roadster លំដាប់ M Performance កម្លាំងខ្លាំងក្លា និងស្ព័រ។</p>
+                    <ul class="specs-list">
+                        <li><span>កម្លាំងម៉ាស៊ីន:</span> <span>999 cc (210 hp)</span></li>
+                        <li><span>ទម្ងន់:</span> <span>199 kg</span></li>
+                    </ul>
+                    <div class="bike-bottom">
+                        <div class="bike-price">$22,000</div>
+                        <button class="card-btn">មើលលម្អិត</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 4: Cruiser -->
+            <div class="bike-card">
+                <div class="bike-card-inner">
+                    <span class="badge">Cruiser</span>
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=600" alt="BMW R18">
+                </div>
+                <div class="bike-info">
+                    <h3>BMW R 18</h3>
+                    <p>ម៉ូតូប្រភេទ Cruiser បែបបុរាណ កម្លាំងម៉ាស៊ីនធំ និងមានរចនាបទយ៉ាងប្រណិត។</p>
+                    <ul class="specs-list">
+                        <li><span>កម្លាំងម៉ាស៊ីន:</span> <span>1802 cc (91 hp)</span></li>
+                        <li><span>ទម្ងន់:</span> <span>345 kg</span></li>
+                    </ul>
+                    <div class="bike-bottom">
+                        <div class="bike-price">$18,999</div>
+                        <button class="card-btn">មើលលម្អិត</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 4: Heritage / Cruiser -->
+            <div class="bike-card">
+                <div class="bike-card-inner">
+                    <span class="badge">Cruiser</span>
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=600" alt="BMW R18">
+                </div>
+                <div class="bike-info">
+                    <h3>BMW R 18</h3>
+                    <p>ម៉ូតូប្រភេទ Cruiser បែបបុរាណ កម្លាំងម៉ាស៊ីន Big Boxer ធំជាងគេ និងរចនាបទប្រណិត។</p>
+                    <ul class="specs-list">
+                        <li><span>កម្លាំងម៉ាស៊ីន:</span> <span>1802 cc (91 hp)</span></li>
+                        <li><span>ទម្ងន់:</span> <span>345 kg</span></li>
+                    </ul>
+                    <div class="bike-bottom">
+                        <div class="bike-price">$18,999</div>
+                        <button class="card-btn">មើលលម្អិត</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Urban Mobility / Scooter -->
+            <div class="bike-card">
+                <div class="bike-card-inner">
+                    <span class="badge">Urban</span>
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=600" alt="BMW C400GT">
+                </div>
+                <div class="bike-info">
+                    <h3>BMW C 400 GT</h3>
+                    <p>ម៉ូតូ Scooter ទំនើប ផ្តល់ភាពងាយស្រួល និងផាសុកភាពខ្ពស់សម្រាប់ការបើកបរក្នុងក្រុង។</p>
+                    <ul class="specs-list">
+                        <li><span>កម្លាំងម៉ាស៊ីន:</span> <span>350 cc (34 hp)</span></li>
+                        <li><span>ទម្ងន់:</span> <span>214 kg</span></li>
+                    </ul>
+                    <div class="bike-bottom">
+                        <div class="bike-price">$8,500</div>
+                        <button class="card-btn">មើលលម្អិត</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Sport / Lightweight -->
+            <div class="bike-card">
+                <div class="bike-card-inner">
+                    <span class="badge">Sport</span>
+                    <img src="https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?q=80&w=600" alt="BMW G310RR">
+                </div>
+                <div class="bike-info">
+                    <h3>BMW G 310 RR</h3>
+                    <p>ម៉ូតូ Superbike ធុនស្រាល ងាយស្រួលបើកបរ ស័ក្តិសមបំផុតសម្រាប់អ្នកចាប់ផ្តើមដំបូង។</p>
+                    <ul class="specs-list">
+                        <li><span>កម្លាំងម៉ាស៊ីន:</span> <span>313 cc (34 hp)</span></li>
+                        <li><span>ទម្ងន់:</span> <span>174 kg</span></li>
+                    </ul>
+                    <div class="bike-bottom">
+                        <div class="bike-price">$5,500</div>
+                        <button class="card-btn">មើលលម្អិត</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: Tour -->
+            <div class="bike-card">
+                <div class="bike-card-inner">
+                    <span class="badge">Tour</span>
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=600" alt="BMW R1250RT">
+                </div>
+                <div class="bike-info">
+                    <h3>BMW R 1250 RT</h3>
+                    <p>ម៉ូតូប្រភេទ Touring លំដាប់ថ្នាក់ខ្ពស់ ផ្តល់ភាពទន់ភ្លន់ និងផាសុកភាពលើផ្លូវឆ្ងាយ។</p>
+                    <ul class="specs-list">
+                        <li><span>កម្លាំងម៉ាស៊ីន:</span> <span>1254 cc (136 hp)</span></li>
+                        <li><span>ទម្ងន់:</span> <span>279 kg</span></li>
+                    </ul>
+                    <div class="bike-bottom">
+                        <div class="bike-price">$23,800</div>
+                        <button class="card-btn">មើលលម្អិត</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8: Dynamic Roadster -->
+            <div class="bike-card">
+                <div class="bike-card-inner">
+                    <span class="badge">Roadster</span>
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=600" alt="BMW F900R">
+                </div>
+                <div class="bike-info">
+                    <h3>BMW F 900 R</h3>
+                    <p>ម៉ូតូ Naked Bike រចនាម៉ូដបែប Dynamic មានភាពរហ័សរហួន និងកម្លាំងខ្លាំងក្លា។</p>
+                    <ul class="specs-list">
+                        <li><span>កម្លាំងម៉ាស៊ីន:</span> <span>895 cc (99 hp)</span></li>
+                        <li><span>ទម្ងន់:</span> <span>211 kg</span></li>
+                    </ul>
+                    <div class="bike-bottom">
+                        <div class="bike-price">$11,900</div>
+                        <button class="card-btn">មើលលម្អិត</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container" id="contact">
+        <h2 class="section-title">ទំនាក់ទំនងយើងខ្ញុំ</h2>
+        <div class="contact-box">
+            <p>អ៊ីមែល ៖ bmw@example.com</p>
+            <p>ទូរស័ព្ទ ៖ ០៩៧​ ៥៥ ៨៥៥​ ៣០</p>
+        </div>
+    </section>
+
+
+    <footer>
+        <p>&copy;ចង់ទិញម៉ូតូសូមទាក់ទងទៅកាន់សុភី_វិសាល</p>
+        <p>&copy; សូមនិយាយថាទេចំពោះគ្រឿងញៀន</p>
+        <p>&copy; ពលរដ្ខឌីជីថលល្អ មិនចែកចាយព័ត៌មានក្លែងក្លាយ</p>
+    </footer>
+</body>
+</html>
